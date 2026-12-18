@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="training" viewBox="0 0 480 270" width="1672" height="941">
+  <title>JIG — pixel and latent generators trained on the same JSON annotations</title>
+  <desc>Each panel compares the pixel model with its own latent reference. From left to right, the pixel baseline gains a new noise schedule, a Pixel Transformer head and perceptual supervision. Both architectures narrow the gap in prompt following.</desc>
+  <!-- Ji et al., Table 3, https://openreview.net/pdf?id=nau33qzRKX#page=6
+       The two panels show the gap to each architecture's own latent reference.
+       y = 68 + 9 × (latent score − pixel score), using the table's GenEval2 columns.
+       Diffusion:   62.98 vs 48.35, 57.19, 58.37, 62.01.
+       Transfusion: 65.11 vs 52.14, 56.38, 59.61, 64.27. -->
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; font-weight: 700; fill: #252943; }
+    .steps { display: none; }
+    /* Show the ablation steps when the reader opens the full figure. */
+    #training:target { width: 100%; height: 100%; }
+    #training:target .steps { display: inline; }
+    #training:target .plot { transform: translateY(-6px); }
+    #training:target .architecture { transform: translateY(6px); }
+  </style>
+  <defs>
+    <linearGradient id="paper" x2=".22" y2="1">
+      <stop stop-color="#eef3ff"/>
+      <stop offset=".51" stop-color="#fdfdff"/>
+      <stop offset="1" stop-color="#fff1f5"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#d64e77" stop-opacity=".33"/>
+      <stop offset="1" stop-color="#d64e77" stop-opacity=".02"/>
+    </linearGradient>
+    <path id="reference" d="M-7 68H143" fill="none" stroke="#434fb0" stroke-dasharray="15 7.5" stroke-width="5"/>
+    <circle id="point" r="9" fill="#b73459" stroke="#fff" stroke-width="2"/>
+    <g id="ticks" font-size="8.5" text-anchor="middle">
+      <text x="0">Baseline</text>
+      <text x="45">+ Noise<tspan x="45" dy="10">schedule</tspan></text>
+      <text x="89">+ PiT<tspan x="89" dy="10">head</tspan></text>
+      <text x="133">+ Perceptual<tspan x="133" dy="10">losses</tspan></text>
+    </g>
+  </defs>
+  <rect width="480" height="270" fill="url(#paper)"/>
+  <text x="240" y="40" font-size="34" text-anchor="middle"><tspan fill="#434fb0">{</tspan> Shared JSON <tspan fill="#b73459">}</tspan></text>
+  <path d="M285 57V220" stroke="#cdd1e1" stroke-width="2.5"/>
+  <g class="plot">
+    <g font-size="30">
+      <text x="12" y="78" style="fill:#434fb0">Latent</text>
+      <text x="12" y="207" style="fill:#b73459">Pixel</text>
+    </g>
+    <g transform="translate(120 0)">
+      <use href="#reference"/>
+      <path d="M0 199.67 45 120.11 90 109.49 135 76.73V215H0Z" fill="url(#area)"/>
+      <path d="M0 199.67 45 120.11 90 109.49 135 76.73" fill="none" stroke="#b73459" stroke-width="7" stroke-linejoin="round"/>
+      <use href="#point" x="0" y="199.67"/>
+      <use href="#point" x="45" y="120.11"/>
+      <use href="#point" x="90" y="109.49"/>
+      <use href="#point" x="135" y="76.73"/>
+    </g>
+    <g transform="translate(307 0)">
+      <use href="#reference"/>
+      <path d="M0 184.73 45 146.57 90 117.50 135 75.56V215H0Z" fill="url(#area)"/>
+      <path d="M0 184.73 45 146.57 90 117.50 135 75.56" fill="none" stroke="#b73459" stroke-width="7" stroke-linejoin="round"/>
+      <use href="#point" x="0" y="184.73"/>
+      <use href="#point" x="45" y="146.57"/>
+      <use href="#point" x="90" y="117.50"/>
+      <use href="#point" x="135" y="75.56"/>
+    </g>
+  </g>
+  <g class="steps">
+    <use href="#ticks" x="120" y="213"/>
+    <use href="#ticks" x="307" y="213"/>
+  </g>
+  <g class="architecture" font-size="31" text-anchor="middle">
+    <text x="187.5" y="248">Diffusion</text>
+    <text x="374.5" y="248">Transfusion</text>
+  </g>
+</svg>

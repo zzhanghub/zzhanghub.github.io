@@ -1,0 +1,7 @@
+@inproceedings{li2027reading,
+  title={Reading and Writing Residual States for {Diffusion Transformers}},
+  author={Mingjia Li and Zhao Zhang and Dexiang Hong and Haorui Ji and Hainuo Wang and Yuhui Yuan and Xiaojie Guo},
+  booktitle={The Fifteenth International Conference on Learning Representations},
+  year={2027},
+  url={https://openreview.net/forum?id=dTNXuZy6dL}
+}

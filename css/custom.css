@@ -11,6 +11,39 @@
     display: none;
 }
 
+.craft-news {
+    list-style: none;
+    margin: 10px 0 10px -18px;
+    padding: 9px 12px 9px 18px;
+    border-radius: 6px;
+    background: linear-gradient(#00b8b0, #7454ed) left / 3px 100% no-repeat #f6f8fc;
+}
+
+.craft-news a {
+    color: #006b85;
+}
+
+.craft-news .craft-name {
+    font-size: 1.125em;
+    white-space: nowrap;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+    @media screen and (forced-colors: none) {
+        .craft-name strong {
+            background-image: linear-gradient(105deg, #009fae, #1768ee 48%, #6420ff 88%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    }
+}
+
+.craft-rank {
+    color: #5432bf;
+    white-space: nowrap;
+}
+
 .cardhead-bg {
     background-color: rgb(255, 255, 255);
 }
@@ -63,6 +96,33 @@
     max-width: 100%;
     height: auto;
     object-fit: contain;
+}
+
+.paper-figure-link {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    cursor: zoom-in;
+}
+
+.paper-figure-link:hover img,
+.paper-figure-link:focus img {
+    border-color: #6397c9;
+}
+
+@media (max-width: 767.98px) {
+    .paper-figure-link,
+    .col-md-3 > .paper-teaser {
+        margin-left: 40px;
+        max-width: calc(100% - 40px);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .col-md-3 > img.img-responsive:not(.img-thumbnail) {
+        max-width: 100%;
+        height: auto;
+    }
 }
 
 .paper-pub {

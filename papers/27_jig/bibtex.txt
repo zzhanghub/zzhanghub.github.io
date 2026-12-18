@@ -1,0 +1,7 @@
+@inproceedings{ji2027jig,
+  title={{JIG}: {JSON}-to-Image Generation in Pixel and Latent Spaces},
+  author={Haorui Ji and Mingjia Li and Pengcheng Xu and Dexiang Hong and Zhao Zhang and Yalong Bai and Hongdong Li and Yuhui Yuan},
+  booktitle={The Fifteenth International Conference on Learning Representations},
+  year={2027},
+  url={https://openreview.net/forum?id=nau33qzRKX}
+}

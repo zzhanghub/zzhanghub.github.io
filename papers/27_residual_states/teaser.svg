@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="1672" height="941">
+  <title>Multiple residual states, one shared sublayer</title>
+  <desc>Each state is retained along its own path. A calibrated reader combines the states for one shared sublayer F. The writer applies a noise-conditioned tangent correction to the update for each state.</desc>
+  <!-- Adapted from Figures 1(a) and 2, Li et al. https://openreview.net/forum?id=dTNXuZy6dL -->
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#e8f5f2"/><stop offset=".5" stop-color="#faf9f4"/><stop offset="1" stop-color="#fff1de"/>
+    </linearGradient>
+    <!-- Each bundle runs between a state junction and the read or write node. -->
+    <g id="bundle" stroke="currentColor" fill="none" stroke-width="3.5">
+      <path d="M-4 39 C34 39 36 66 66 66 C114 66 115 118 152 135
+               M-4 48 C34 48 36 66 66 66 C110 66 113 123 152 135
+               M-4 57 C34 57 36 66 66 66 C106 66 111 129 152 135
+               M-4 66 H66 C102 66 109 135 152 135
+               M-4 75 C34 75 36 66 66 66 C98 66 107 135 152 135
+               M-4 84 C34 84 36 66 66 66 C94 66 105 135 152 135
+               M-4 93 C34 93 36 66 66 66 C90 66 103 135 152 135"/>
+    </g>
+    <g id="state">
+      <use href="#bundle"/>
+      <use href="#bundle" transform="translate(480 0) scale(-1 1)"/>
+      <!-- The retained state bypasses the shared sublayer. -->
+      <path d="M66 66 C107 66 100 20 155 20 H325 C380 20 373 66 414 66" stroke="currentColor" stroke-width="4.5" fill="none"/>
+      <circle cx="66" cy="66" r="7" fill="currentColor"/>
+      <g transform="translate(414 66)" stroke="currentColor" stroke-width="4.5">
+        <circle r="16" fill="white"/>
+        <path d="M-9 0H9M0-9V9"/>
+      </g>
+    </g>
+    <g id="arrow" fill="#20394b">
+      <path d="M0 -2.5H15V-8L28 0 15 8V2.5H0Z"/>
+    </g>
+  </defs>
+  <rect width="480" height="270" fill="url(#paper)"/>
+  <use href="#state" color="#146e7e"/>
+  <use href="#state" transform="translate(0 270) scale(1 -1)" color="#d45d32"/>
+  <!-- Read, shared sublayer and write share the horizontal axis y=135. -->
+  <g transform="translate(156 135)" fill="#20394b">
+    <circle r="11" stroke="#20394b" stroke-width="4" fill="white"/>
+    <circle r="5"/>
+    <use href="#arrow" x="14"/>
+  </g>
+  <rect x="202" y="97" width="76" height="76" fill="#152f45" rx="13"/>
+  <text x="237" y="157" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="62" fill="white">F</text>
+  <use href="#arrow" x="282" y="135"/>
+  <circle cx="324" cy="135" r="10" fill="#20394b"/>
+  <g font-family="Georgia, serif" font-style="italic" font-size="35" text-anchor="middle" fill="#142f45">
+    <text x="156" y="78">Read</text>
+    <text x="324" y="78">Write</text>
+  </g>
+</svg>
